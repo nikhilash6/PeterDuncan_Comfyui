@@ -1,0 +1,674 @@
+{
+  "id": "d7b20617-41cc-4d6a-86ca-6f616d904d2d",
+  "revision": 0,
+  "last_node_id": 11,
+  "last_link_id": 10,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "JanRTKandinskySRLoader",
+      "pos": [
+        2041.2103408148175,
+        4773.606687094662
+      ],
+      "size": [
+        327.59986657544687,
+        289.08805816975655
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "sr_model",
+          "type": "KANDINSKY_SR",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "JanRTKandinskySRLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "Kandinsky-ImageSR-2.0",
+        "first load",
+        "bf16 (as released)"
+      ],
+      "widgets_values_named": {
+        "release": "Kandinsky-ImageSR-2.0",
+        "verify": "first load",
+        "weight_dtype": "bf16 (as released)"
+      }
+    },
+    {
+      "id": 2,
+      "type": "JanRTKandinskySRUpscale",
+      "pos": [
+        2430.595662960926,
+        4773.606687094662
+      ],
+      "size": [
+        363.0279296875,
+        170
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "sr_model",
+          "type": "KANDINSKY_SR",
+          "link": 1
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 2
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            4,
+            5,
+            8,
+            10
+          ]
+        }
+      ],
+      "title": "Kandinsky ImageSR Upscale (JanRT) ⏱ 5m00.8s",
+      "properties": {
+        "Node name for S&R": "JanRTKandinskySRUpscale",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "2",
+        8,
+        0.25,
+        1
+      ],
+      "widgets_values_named": {
+        "upscale_factor": "2",
+        "creativity": 8,
+        "overlap": 0.25,
+        "tile_batch_size": 1
+      }
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        2041.2103408148175,
+        5122.694745264419
+      ],
+      "size": [
+        327.59986657544687,
+        58
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "VAELoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "ae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "ae.safetensors"
+      }
+    },
+    {
+      "id": 4,
+      "type": "LoadImage",
+      "pos": [
+        2041.2103408148175,
+        5240.694745264419
+      ],
+      "size": [
+        327.59986657544687,
+        314
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "H3_Upscaler v2_01186.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "H3_Upscaler v2_01186.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 5,
+      "type": "PreviewImage",
+      "pos": [
+        3574.1081601444353,
+        4067.484249868753
+      ],
+      "size": [
+        591.3999236803115,
+        542.4351884053094
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "PreviewImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "PixaromaCompare",
+      "pos": [
+        4214.283919778135,
+        3911.0398802218283
+      ],
+      "size": [
+        766.9879485788683,
+        759.7316888370915
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "image1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 6
+        },
+        {
+          "name": "image2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 5
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "a13e16f26ce1b1de096fe97ded9b95ec3d2b62ab",
+        "Node name for S&R": "PixaromaCompare",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        },
+        "compareState": {
+          "mode": 0,
+          "showWhich": 0,
+          "opacity": 0.5,
+          "images": [
+            {
+              "filename": "pixaroma_compare_pixcmp_cqihe_00017_.png",
+              "subfolder": "",
+              "type": "temp"
+            },
+            {
+              "filename": "pixaroma_compare_pixcmp_cqihe_00018_.png",
+              "subfolder": "",
+              "type": "temp"
+            }
+          ]
+        }
+      },
+      "color": "#1d1d1d",
+      "bgcolor": "#2a2a2a"
+    },
+    {
+      "id": 7,
+      "type": "VHS_LoadVideo",
+      "pos": [
+        2430.595662960926,
+        5003.606687094662
+      ],
+      "size": [
+        363.0279296875,
+        535.1135421714462
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            7,
+            9
+          ]
+        },
+        {
+          "name": "frame_count",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        },
+        {
+          "name": "video_info",
+          "type": "VHS_VIDEOINFO",
+          "links": null
+        }
+      ],
+      "title": "Load Video (Upload) 🎥🅥🅗🅢 ⏱ 1.5s",
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "1.7.9",
+        "Node name for S&R": "VHS_LoadVideo",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": {
+        "video": "H3_Upscaler v2 - 2026-11-26T125120.481.mp4",
+        "force_rate": 0,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 41,
+        "skip_first_frames": 120,
+        "select_every_nth": 1,
+        "format": "AnimateDiff",
+        "choose video to upload": "image",
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {
+            "filename": "H3_Upscaler v2 - 2026-11-26T125120.481.mp4",
+            "type": "input",
+            "format": "video/mp4",
+            "force_rate": 0,
+            "custom_width": 0,
+            "custom_height": 0,
+            "frame_load_cap": 41,
+            "skip_first_frames": 120,
+            "select_every_nth": 1
+          }
+        }
+      },
+      "widgets_values_named": {
+        "video": "H3_Upscaler v2 - 2026-11-26T125120.481.mp4",
+        "force_rate": 0,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 41,
+        "skip_first_frames": 120,
+        "select_every_nth": 1,
+        "format": "AnimateDiff",
+        "choose video to upload": "image",
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {
+            "filename": "H3_Upscaler v2 - 2026-11-26T125120.481.mp4",
+            "type": "input",
+            "format": "video/mp4",
+            "force_rate": 0,
+            "custom_width": 0,
+            "custom_height": 0,
+            "frame_load_cap": 41,
+            "skip_first_frames": 120,
+            "select_every_nth": 1
+          }
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "VideoCombinePlus",
+      "pos": [
+        2837.2295105329345,
+        4774.151261261403
+      ],
+      "size": [
+        676.3729167087722,
+        780.5434840030157
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 8
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "links": null
+        }
+      ],
+      "title": "Video Combine Plus 🎥🔊⏯️ ⏱ 3.5s",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        24,
+        "mp4",
+        "VideoCombinePlus",
+        1,
+        false,
+        true,
+        ""
+      ],
+      "widgets_values_named": {
+        "frame_rate": 24,
+        "format": "mp4",
+        "filename_prefix": "VideoCombinePlus",
+        "volume": 1,
+        "pingpong": false,
+        "save_metadata": true,
+        "video_preview": ""
+      }
+    },
+    {
+      "id": 9,
+      "type": "DualVideoPreview",
+      "pos": [
+        3550.4511840442783,
+        4758.835836473775
+      ],
+      "size": [
+        877.2310926232876,
+        806.2984916348805
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "frames_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 9
+        },
+        {
+          "name": "frames_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 10
+        },
+        {
+          "name": "audio_1",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "audio_2",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "title": "Dual Video Compare 🎬 ⏱ 3.1s",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "DualVideoPreview"
+      },
+      "widgets_values": [
+        "",
+        "",
+        "Before",
+        "After",
+        24,
+        1280,
+        true,
+        ""
+      ],
+      "widgets_values_named": {
+        "video_1": "",
+        "video_2": "",
+        "label_1": "Before",
+        "label_2": "After",
+        "fps": 24,
+        "preview_size": 1280,
+        "loop": true,
+        "dvp_ui": ""
+      }
+    },
+    {
+      "id": 11,
+      "type": "Note",
+      "pos": [
+        1389.3384094458806,
+        4774.151261261403
+      ],
+      "size": [
+        617.1387756310867,
+        213.71698377957273
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Comfyui Custom Nodes",
+      "properties": {},
+      "widgets_values": [
+        "Comfyui Custom node: https://github.com/JanRTstudio/ComfyUI-JanRT-Upscalers\n\nCustom Node Comfyui Video Combine Plus: https://github.com/peterducan-hub/Comfyui_VideoCombine_Plus\n\nCustom Node Comfyui Dual Video Compare: https://github.com/peterducan-hub/Comfyui_DualVideoCompare"
+      ],
+      "widgets_values_named": {
+        "text": "Comfyui Custom node: https://github.com/JanRTstudio/ComfyUI-JanRT-Upscalers\n\nCustom Node Comfyui Video Combine Plus: https://github.com/peterducan-hub/Comfyui_VideoCombine_Plus\n\nCustom Node Comfyui Dual Video Compare: https://github.com/peterducan-hub/Comfyui_DualVideoCompare"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "KANDINSKY_SR"
+    ],
+    [
+      2,
+      3,
+      0,
+      2,
+      1,
+      "VAE"
+    ],
+    [
+      4,
+      2,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      2,
+      0,
+      6,
+      1,
+      "IMAGE"
+    ],
+    [
+      6,
+      4,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      7,
+      7,
+      0,
+      2,
+      2,
+      "IMAGE"
+    ],
+    [
+      8,
+      2,
+      0,
+      8,
+      0,
+      "IMAGE"
+    ],
+    [
+      9,
+      7,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      10,
+      2,
+      0,
+      9,
+      1,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "comfyui_mcp": {
+      "workflow_uuid": "1b1d73eb-b5c5-4960-813f-82bc1c979204"
+    },
+    "ue_links": [],
+    "links_added_by_ue": [],
+    "ds": {
+      "scale": 0.8174116050082885,
+      "offset": [
+        -1257.4731274672065,
+        -4446.464291036915
+      ]
+    },
+    "frontendVersion": "1.58.5",
+    "VHS_latentpreview": true,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
